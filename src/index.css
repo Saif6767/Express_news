@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Hide scrollbar utility (cross-browser) */
+.hide-scrollbar,
+.hide-scrollbar-element,
+.no-scrollbar {
+  /* Allow scrolling but hide scrollbar visuals */
+  overflow: auto; /* allow scrolling */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Chrome, Safari, Opera */
+.hide-scrollbar::-webkit-scrollbar,
+.hide-scrollbar-element::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 5s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 2px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5);
+  }
+}
+
+/* Hide scrollbars on any element but keep it scrollable */
+.hide-scrollbar-element {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* WebKit (Chrome, Safari, Opera) */
+.hide-scrollbar-element::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Prevent user zooming (pinch, double-tap) — best-effort via CSS.
+   Note: For 100% reliability across all browsers, also set:
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+   in your HTML head. */
+html, body {
+  /* Prevent pinch-zoom and double-tap zoom */
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+
+  /* Prevent iOS Safari text-size adjust on orientation change */
+  -webkit-text-size-adjust: 100%;
+
+  /* Reduce accidental selection/drag that can trigger zoom-like behaviour */
+  -webkit-user-select: none;
+  user-select: none;
+
+  /* Remove tap highlight on WebKit browsers */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Apply touch-action broadly to interactive areas to reduce double-tap/pinch triggers */
+body, body * {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+/* iOS Safari: try to block gesturestart (CSS hint only) */
+@supports (-webkit-touch-callout: none) {
+  html, body, body * {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* Keep inputs and textareas usable: allow selection & default touch behavior where needed */
+input, textarea, select, button {
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: auto;
+  -ms-touch-action: auto;
+}
+
+/* Small helper to disable double-tap-to-zoom on elements that handle taps */
+.no-zoom {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* End of no-zoom styles */
+
+/* Shimmer animation for skeleton loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}

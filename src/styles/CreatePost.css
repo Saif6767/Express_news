@@ -1,0 +1,47 @@
+.create-page { max-width:900px; margin:24px auto; padding:0 16px; font-family: "Noto Sans", sans-serif; }
+.snews-header { background:#0b3b5a; color:#fff; padding:14px; border-radius:6px; margin-bottom:16px; }
+.snews-header h1 { margin:0 0 6px 0; font-size:20px; }
+.snews-form { background:#fff; padding:16px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+.snews-form label { display:block; margin-top:12px; font-weight:600; }
+.snews-form input[type="text"], .snews-form input[type="email"], .snews-form input[type="date"], .snews-form select, .snews-form textarea { width:100%; padding:8px; margin-top:6px; border:1px solid #e0e0e0; border-radius:4px; box-sizing:border-box; }
+.snews-form textarea { min-height:120px; resize:vertical; }
+.snews-submit { margin-top:14px; background:#0078d4; color:#fff; border:none; padding:10px 14px; border-radius:4px; cursor:pointer; }
+.preview { margin-top:8px; max-width:100%; height:auto; border-radius:4px; }
+.section { margin-top:10px; padding-top:8px; border-top:1px solid #f3f3f3; }
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: transparent;
+  box-sizing: border-box;
+}
+.file-input {
+  padding: 6px 0;
+}
+.preview-media {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+@media (min-width: 768px) {
+  .preview-media { max-height: 300px; }
+}
+
+/* Modal/select adjustments */
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+input.input, textarea.input {
+  min-height: 40px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
